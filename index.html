@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="pl">
+  <head><meta name="robots" content="noindex">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover" />
+    <title>Ogrodnik Dalekich Krain</title>
+    <meta name="description" content="Jesteś ogrodnikiem. Ogrody zwiędły, więc ruszasz w drogę, od krainy do krainy, i przywracasz im życie." />
+    <style>
+      /* Ekran ładowania (R-5.9, Q118): kolor tła ekranu startowego (mediana pikseli bg-home-phone.webp, #d7b77c), ikona gry, napis i pasek postępu; w pliku strony, więc widać je przed pobraniem kodu.
+         Postęp ustawia main.tsx, który po pierwszym narysowaniu aplikacji usuwa cały ekran. */
+      body { margin: 0; background: #d7b77c; }
+      #boot { background-color: #d7b77c; position: fixed; z-index: 10; inset: 0; box-sizing: border-box; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding-top: 12vh; padding-top: 12dvh; gap: 16px; transition: background-color 0.8s linear; }
+      /* Grupa nie zasłania ogrodnika ani ślimaka (R-5.9): w pionie na niebie u góry, w poziomie po lewej (środek ok. 18% szerokości okna). */
+      @media (orientation: landscape) { #boot { justify-content: center; padding: 0 64% 0 0; } }
+      /* Tło: pod ekranem ładowania stoi narysowana aplikacja, z której widać tylko obraz ekranu startowego, a kolor ekranu przez niego przenika. */
+      #boot[data-picture] { background-color: transparent; }
+      #root[data-boot] { visibility: hidden; }
+      #root[data-boot] .bg-home-picture, #root[data-boot] .bg-home-picture * { visibility: visible; }
+      #boot img { width: 96px; height: 96px; }
+      #boot p { margin: 0; color: #5a3208; text-align: center; font: 900 20px/1.2 ui-rounded, "SF Pro Rounded", "Nunito", "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; }
+      /* Na malowanym tle napis stoi na kremowej tabliczce jak w grze (`--plaque`, AppView.css); pasek ma własny tor i oprawę. */
+      #boot[data-picture] p { padding: 6px 14px; border-radius: 14px; background: rgba(255, 246, 226, .92); box-shadow: 0 2px 0 rgba(90, 60, 30, .25), 0 6px 16px rgba(20, 12, 4, .25); }
+      #boot-bar { box-sizing: border-box; width: min(60vw, 280px); height: 20px; flex: none; padding: 2px; overflow: hidden; border: 2px solid #5e3a0e; border-radius: 999px; background: #fff1cc; }
+      #boot-bar span { display: block; width: 0; height: 100%; border-radius: inherit; background: linear-gradient(180deg, #ffe9a8, #e2a63a); transition: width 0.3s ease-out; }
+      @media (orientation: landscape) { #boot-bar { width: min(30vw, 280px); } }
+      @media (prefers-reduced-motion: reduce) { #boot, #boot-bar span { transition: none; } }
+      /* Niskie okno pionowe: mniejsza grupa i wyżej, żeby pasek kończył się nad kapeluszem i skrzynką na muszli. */
+      @media (orientation: portrait) and (max-height: 700px) { #boot { padding-top: 3.5vh; padding-top: 3.5dvh; gap: 8px; } #boot img { width: 52px; height: 52px; } }
+    </style>
+    <script type="module" crossorigin src="./assets/index-DvdUteo_.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DcNI1DA5.css">
+  </head>
+  <body>
+    <div id="boot">
+      <img alt="" width="96" height="96" src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2048%2048'%20width='48'%20height='48'%3e%3c!--%20Znak%20Bloomgrid%20(r3):%20drewniana%20grządka%202×2%20w%20kolorach%20kafli%20r3%20(mak,%20chaber,%20koniczyna)%20z%20kiełkiem%20w%20polu%20prawym%20górnym.%20--%3e%3cdefs%3e%3clinearGradient%20id='w'%20x1='0'%20y1='0'%20x2='0'%20y2='1'%3e%3cstop%20offset='0'%20stop-color='%23F2B65A'/%3e%3cstop%20offset='1'%20stop-color='%23B9772E'/%3e%3c/linearGradient%3e%3clinearGradient%20id='g'%20x1='0'%20y1='0'%20x2='0'%20y2='1'%3e%3cstop%20offset='0'%20stop-color='%23fff'%20stop-opacity='.55'/%3e%3cstop%20offset='.45'%20stop-color='%23fff'%20stop-opacity='0'/%3e%3c/linearGradient%3e%3c/defs%3e%3crect%20x='2'%20y='2'%20width='44'%20height='44'%20rx='11'%20fill='url(%23w)'%20stroke='%236A3A14'%20stroke-width='2'/%3e%3crect%20x='6'%20y='6'%20width='17'%20height='17'%20rx='4.5'%20fill='%23D44624'%20stroke='%236E1508'%20stroke-width='1.2'/%3e%3crect%20x='25'%20y='6'%20width='17'%20height='17'%20rx='4.5'%20fill='%233A1A0E'/%3e%3crect%20x='6'%20y='25'%20width='17'%20height='17'%20rx='4.5'%20fill='%233C74C3'%20stroke='%2314286E'%20stroke-width='1.2'/%3e%3crect%20x='25'%20y='25'%20width='17'%20height='17'%20rx='4.5'%20fill='%2322A663'%20stroke='%230B4A2C'%20stroke-width='1.2'/%3e%3crect%20x='6'%20y='6'%20width='17'%20height='17'%20rx='4.5'%20fill='url(%23g)'/%3e%3crect%20x='6'%20y='25'%20width='17'%20height='17'%20rx='4.5'%20fill='url(%23g)'/%3e%3crect%20x='25'%20y='25'%20width='17'%20height='17'%20rx='4.5'%20fill='url(%23g)'/%3e%3cpath%20d='M33.5%2020.5v-6'%20stroke='%238FD86A'%20stroke-width='2.2'%20stroke-linecap='round'/%3e%3cpath%20d='M33.5%2015.2c-.4-3.1-2.6-4.6-5.4-4.5.2%203%202.5%204.6%205.4%204.5ZM33.6%2014.4c.6-2.9%202.8-4.3%205.5-4-.4%202.9-2.7%204.3-5.5%204Z'%20fill='%238FD86A'/%3e%3c/svg%3e" />
+      <p id="boot-text">Ładowanie gry…</p>
+      <div id="boot-bar" role="progressbar" aria-labelledby="boot-text" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
+    </div>
+    <script>
+      // Język jak `detectLanguage` (R-3.2): pierwszy język przeglądarki; kod aplikacji jeszcze nie przyszedł.
+      if (!String((navigator.languages && navigator.languages[0]) || navigator.language).toLowerCase().startsWith('pl')) {
+        document.documentElement.lang = 'en';
+        document.getElementById('boot-text').textContent = 'Loading game…';
+      }
+    </script>
+    <div id="root"></div>
+  </body>
+</html>
