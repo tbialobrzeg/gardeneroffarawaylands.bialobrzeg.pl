@@ -4,6 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover" />
     <title>Ogrodnik Dalekich Krain</title>
+    <!-- Ikona karty: ten sam obraz co na ekranie ładowania; adres wpisuje skrypt niżej, żeby obraz był w paczce raz (R-5.9, R-5.1). -->
+    <link id="icon" rel="icon" type="image/svg+xml" />
     <meta name="description" content="Jesteś ogrodnikiem. Ogrody zwiędły, więc ruszasz w drogę, od krainy do krainy, i przywracasz im życie." />
     <style>
       /* Ekran ładowania (R-5.9, Q118): kolor tła ekranu startowego (mediana pikseli bg-home-phone.webp, #d7b77c), ikona gry, napis i pasek postępu; w pliku strony, więc widać je przed pobraniem kodu.
@@ -27,7 +29,7 @@
       /* Niskie okno pionowe: mniejsza grupa i wyżej, żeby pasek kończył się nad kapeluszem i skrzynką na muszli. */
       @media (orientation: portrait) and (max-height: 700px) { #boot { padding-top: 3.5vh; padding-top: 3.5dvh; gap: 8px; } #boot img { width: 52px; height: 52px; } }
     </style>
-    <script type="module" crossorigin src="./assets/index-JXBSCXkp.js"></script>
+    <script type="module" crossorigin src="./assets/index-De5nPr38.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-B5fmq_WE.css">
   </head>
   <body>
@@ -36,6 +38,9 @@
       <p id="boot-text">Ładowanie gry…</p>
       <div id="boot-bar" role="progressbar" aria-labelledby="boot-text" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
     </div>
+    <script>
+      document.getElementById('icon').href = document.querySelector('#boot img').src;
+    </script>
     <script>
       // Język jak `detectLanguage` (R-3.2): pierwszy język przeglądarki; kod aplikacji jeszcze nie przyszedł.
       if (!String((navigator.languages && navigator.languages[0]) || navigator.language).toLowerCase().startsWith('pl')) {
